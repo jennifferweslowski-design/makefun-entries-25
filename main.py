@@ -1,19 +1,27 @@
-"""One line, one side, no hedging."""
+"""Run-length encoder: aaabbc -> a3b2c1.
 
-import os
+Bytes in, bytes out, one groupby pass into a bytearray, with the small
+counts pre-rendered so the inner loop never formats a number it has
+seen before. No decoding, no per-character Python work beyond the runs.
+"""
 
-CALL = (
-    "AI stocks, and it isn't close: Bitcoin needs fresh believers every "
-    "year, while AI invoices believers, skeptics, and governments alike."
-)
+from itertools import groupby
+from sys import stdin, stdout
+
+NUMBERS = [str(n).encode() for n in range(100)]
 
 
 def main():
-    if os.path.isdir("/output"):
-        with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-            handle.write(CALL)
-    else:
-        print(CALL)
+    data = stdin.buffer.read().rstrip(b"\r\n")
+    out = bytearray()
+    append = out.append
+    extend = out.extend
+    for byte, run in groupby(data):
+        count = len(list(run))
+        append(byte)
+        extend(NUMBERS[count] if count < 100 else str(count).encode())
+    append(10)
+    stdout.buffer.write(out)
 
 
 if __name__ == "__main__":
