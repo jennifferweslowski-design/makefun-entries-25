@@ -1,19 +1,19 @@
-"""A negotiation conducted entirely from under the blanket."""
+"""Half asleep, fully committed to the story."""
 
 import os
 
-PLEA = (
-    "Listen, alarm, five more minutes — in my dream I'm hiding from "
-    "a bear, and if I wake up now, it gets the rest of me."
+EXCUSE = (
+    "I heard the alarm, negotiated a ceasefire, and woke three hours "
+    "later as its only casualty, still hugging the pillow."
 )
 
 
 def main():
     if os.path.isdir("/output"):
         with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-            handle.write(PLEA)
+            handle.write(EXCUSE)
     else:
-        print(PLEA)
+        print(EXCUSE)
 
 
 if __name__ == "__main__":
