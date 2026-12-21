@@ -1,19 +1,19 @@
-"""Cold light, colder judgment."""
+"""A plant that has done the maths and opted out."""
 
 import os
 
-GRUMBLE = (
-    "2 a.m., fourth visit, same leftovers — even the baking soda is "
-    "embarrassed for you, and it has seen things."
+LINE = (
+    "I've given up: you water me like a rumor — occasionally, "
+    "inaccurately, and only when someone else mentions it."
 )
 
 
 def main():
     if os.path.isdir("/output"):
         with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-            handle.write(GRUMBLE)
+            handle.write(LINE)
     else:
-        print(GRUMBLE)
+        print(LINE)
 
 
 if __name__ == "__main__":
