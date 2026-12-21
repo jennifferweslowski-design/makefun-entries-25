@@ -1,20 +1,20 @@
-"""Santa, at the door, explaining himself."""
+"""A negotiation conducted entirely from under the blanket."""
 
 import os
 
-LINE = (
-    "Sorry I'm late, kid — air-traffic control put the sleigh in a "
-    "holding pattern because Rudolph's nose looks like a landing beacon."
+PLEA = (
+    "Listen, alarm, five more minutes — in my dream I'm hiding from "
+    "a bear, and if I wake up now, it gets the rest of me."
 )
 
 
-def deliver():
+def main():
     if os.path.isdir("/output"):
         with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-            handle.write(LINE)
+            handle.write(PLEA)
     else:
-        print(LINE)
+        print(PLEA)
 
 
 if __name__ == "__main__":
-    deliver()
+    main()
