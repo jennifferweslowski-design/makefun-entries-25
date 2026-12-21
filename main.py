@@ -1,19 +1,19 @@
-"""A plant that has done the maths and opted out."""
+"""The cat's official statement, delivered from the scene."""
 
 import os
 
-LINE = (
-    "I've given up: you water me like a rumor — occasionally, "
-    "inaccurately, and only when someone else mentions it."
+STATEMENT = (
+    "Knocked it off? I ran a gravity audit — the mug failed, the table "
+    "confessed to enabling it, and I regret nothing but the paperwork."
 )
 
 
 def main():
     if os.path.isdir("/output"):
         with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-            handle.write(LINE)
+            handle.write(STATEMENT)
     else:
-        print(LINE)
+        print(STATEMENT)
 
 
 if __name__ == "__main__":
